@@ -1,14 +1,32 @@
 {
   "name": "@nodecfdi/xml-schema-validator",
-  "description": "Librería para validaciones de XML con Esquemas XSD",
-  "version": "2.0.1",
   "type": "module",
-  "main": "./dist/commonjs/index.js",
-  "module": "./dist/esm/index.js",
-  "types": "./dist/commonjs/index.d.ts",
-  "files": [
-    "dist"
+  "version": "2.0.1",
+  "packageManager": "pnpm@12.23.0",
+  "description": "Librería para validaciones de XML con Esquemas XSD",
+  "author": "Fernando Isidro <luffynando@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/nodecfdi/xml-schema-validator",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nodecfdi/xml-schema-validator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nodecfdi/xml-schema-validator/issues"
+  },
+  "keywords": [
+    "cfdi",
+    "validaciones",
+    "xml",
+    "sat",
+    "xsd",
+    "schema",
+    "nodejs",
+    "node"
   ],
+  "imports": {
+    "#src/*": "./src/*.js"
+  },
   "exports": {
     ".": {
       "import": {
@@ -31,8 +49,14 @@
       }
     }
   },
-  "imports": {
-    "#src/*": "./src/*.js"
+  "main": "./dist/commonjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/commonjs/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": "^22.13.0 || ^24 || ^26"
   },
   "scripts": {
     "prepare": "is-in-ci || husky",
@@ -49,61 +73,76 @@
     "build": "tsdown",
     "release": "release-it"
   },
-  "devDependencies": {
-    "@commitlint/cli": "^19.5.0",
-    "@commitlint/config-conventional": "^19.5.0",
-    "@nodecfdi/cfdi-core": "^0.6.1",
-    "@types/node": "^20.16.10",
-    "@vitest/coverage-istanbul": "^2.1.2",
-    "auto-changelog": "^2.5.0",
-    "husky": "^9.1.6",
-    "is-in-ci": "^1.0.0",
-    "jest-xml-matcher": "^1.2.0",
-    "typescript": "^5.6.2",
-    "vitest": "^2.1.2"
+  "peerDependencies": {
+    "@nodecfdi/cfdi-core": "^2.0.0"
   },
   "dependencies": {
-    "libxmljs2": "^0.35.0",
-    "xpath": "^0.0.34"
+    "libxmljs2": "^0.37.0",
+    "xpath": "^0.1.0"
   },
-  "peerDependencies": {
-    "@nodecfdi/cfdi-core": ">=0.6.1"
-  },
-  "author": "Fernando Isidro <luffynando@gmail.com>",
-  "license": "MIT",
-  "homepage": "https://github.com/nodecfdi/xml-schema-validator",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/nodecfdi/xml-schema-validator.git"
-  },
-  "bugs": {
-    "url": "https://github.com/nodecfdi/xml-schema-validator/issues"
-  },
-  "keywords": [
-    "cfdi",
-    "validaciones",
-    "xml",
-    "sat",
-    "xsd",
-    "schema",
-    "nodejs",
-    "node"
-  ],
-  "engines": {
-    "node": "^22.13.0 || ^24 || ^26"
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@eienjs/eslint-config": "^2.3.2",
+    "@nodecfdi/cfdi-core": "^2.0.0",
+    "@types/node": "^26.6.10",
+    "@vitest/coverage-istanbul": "^5.1.2",
+    "auto-changelog": "^2.7.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-erasable-syntax-only": "^0.7.3",
+    "husky": "^9.1.7",
+    "is-in-ci": "^2.0.0",
+    "jest-xml-matcher": "^1.2.0",
+    "release-it": "^21.1.3",
+    "tsdown": "^0.23.7",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   },
   "commitlint": {
     "extends": [
       "@commitlint/config-conventional"
     ]
   },
-  "packageManager": "pnpm@12.23.0",
   "publishConfig": {
     "access": "public",
     "tag": "latest"
   },
   "auto-changelog": {
     "template": "keepachangelog",
-    "hideCredit": true
+    "hideCredit": true,
+    "commitLimit": false
+  },
+  "release-it": {
+    "git": {
+      "commit": true,
+      "tag": true,
+      "push": true,
+      "requireCleanWorkingDir": true,
+      "commitMessage": "chore(release): :tada: v${version}",
+      "tagAnnotation": "chore(release): :tada: v${version}"
+    },
+    "github": {
+      "release": true,
+      "web": true,
+      "releaseName": "Release v${version}"
+    },
+    "npm": {
+      "publish": true,
+      "publishPackageManager": "pnpm",
+      "publishArgs": [
+        "--no-git-checks"
+      ]
+    },
+    "hooks": {
+      "before:init": [
+        "pnpm run lint:check",
+        "pnpm run typecheck",
+        "pnpm test:run"
+      ],
+      "after:bump": [
+        "pnpm run build",
+        "pnpm run changelog"
+      ]
+    }
   }
 }
