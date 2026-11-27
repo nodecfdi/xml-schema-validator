@@ -3,7 +3,9 @@ import { NamespaceNotFoundInSchemasError } from './errors.js';
 import Schema from './schema.js';
 
 export default class Schemas {
-  /** Internal collection of schemas */
+  /**
+  Internal collection of schemas
+   */
   private readonly _schemas = new Map<string, Schema>();
 
   /**

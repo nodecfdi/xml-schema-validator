@@ -1,6 +1,24 @@
-import { type ValidationError } from 'libxmljs2';
+import type { ValidationError } from 'libxmljs2';
 
 export default class LibXmlError extends Error {
+  private readonly errors: ValidationError[];
+
+  /**
+   * LibXmlException constructor
+   */
+  private constructor(message: string, errors: ValidationError[]) {
+    if (errors.length === 0) {
+      throw new Error('Errors array of LibXmlError is empty');
+    }
+
+    super(message);
+    this.errors = errors;
+  }
+
+  public getErrors(): ValidationError[] {
+    return this.errors;
+  }
+
   /**
    * Create an instance with the provided information
    */
@@ -21,7 +39,7 @@ export default class LibXmlError extends Error {
     }
 
     const lastError = errors.at(-1)!;
-    const error = LibXmlError.create(
+    const error = this.create(
       `${lastError.message} Detail: { column: ${lastError.column}, line: ${lastError.line} }`,
       errors,
     );
@@ -31,23 +49,5 @@ export default class LibXmlError extends Error {
     }
 
     return error;
-  }
-
-  private readonly errors: ValidationError[];
-
-  /**
-   * LibXmlException constructor
-   */
-  private constructor(message: string, errors: ValidationError[]) {
-    if (errors.length === 0) {
-      throw new Error('Errors array of LibXmlError is empty');
-    }
-
-    super(message);
-    this.errors = errors;
-  }
-
-  public getErrors(): ValidationError[] {
-    return this.errors;
   }
 }

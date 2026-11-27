@@ -1,4 +1,6 @@
-import { type Document, getParser, getSerializer, MIME_TYPE, type Node } from '@nodecfdi/cfdi-core';
+import type { Document, Node } from '@nodecfdi/cfdi-core';
+import type { XmlSchemaValidatorError } from './errors.js';
+import { getParser, getSerializer, MIME_TYPE } from '@nodecfdi/cfdi-core';
 import { parseXml } from 'libxmljs2';
 import { useNamespaces } from 'xpath';
 import {
@@ -6,32 +8,12 @@ import {
   ValidationFailError,
   XmlContentIsEmptyError,
   XmlContentIsInvalidError,
-  type XmlSchemaValidatorError,
+
 } from './errors.js';
 import LibXmlError from './internal/lib_xml_error.js';
 import Schemas from './schemas.js';
 
 export default class SchemaValidator {
-  public static createFromString(contents: string): SchemaValidator {
-    // Do not allow empty string
-    if (contents === '') {
-      throw XmlContentIsEmptyError.create();
-    }
-
-    let documentParse: Document | null = null;
-
-    try {
-      documentParse = getParser().parseFromString(contents, MIME_TYPE.XML_TEXT);
-    } catch (error_) {
-      const error = new SyntaxError(
-        `Cannot create a Document from xml string, errors: ${JSON.stringify(error_)}`,
-      );
-      throw XmlContentIsInvalidError.create(error);
-    }
-
-    return new SchemaValidator(documentParse);
-  }
-
   private readonly _document: Document;
 
   private _lastError = '';
@@ -55,9 +37,7 @@ export default class SchemaValidator {
     this._lastError = '';
     let schemas = _schemas;
     try {
-      if (!schemas) {
-        schemas = this.buildSchemas();
-      }
+      schemas ??= this.buildSchemas();
 
       this.validateWithSchemas(schemas);
     } catch (error) {
@@ -160,5 +140,25 @@ export default class SchemaValidator {
     }
 
     return schemas;
+  }
+
+  public static createFromString(contents: string): SchemaValidator {
+    // Do not allow empty string
+    if (contents === '') {
+      throw XmlContentIsEmptyError.create();
+    }
+
+    let documentParse: Document | null = null;
+
+    try {
+      documentParse = getParser().parseFromString(contents, MIME_TYPE.XML_TEXT);
+    } catch (error_) {
+      const error = new SyntaxError(
+        `Cannot create a Document from xml string, errors: ${JSON.stringify(error_)}`,
+      );
+      throw XmlContentIsInvalidError.create(error);
+    }
+
+    return new SchemaValidator(documentParse);
   }
 }

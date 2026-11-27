@@ -1,13 +1,6 @@
 import XmlSchemaValidatorError from './xml_schema_validator_error.js';
 
 export default class SchemaLocationPartsNotEvenError extends XmlSchemaValidatorError {
-  public static create(parts: string[]): SchemaLocationPartsNotEvenError {
-    return new SchemaLocationPartsNotEvenError(
-      'The schemaLocation attribute does not have even parts',
-      parts,
-    );
-  }
-
   private readonly _parts: string[];
 
   /**
@@ -33,5 +26,12 @@ export default class SchemaLocationPartsNotEvenError extends XmlSchemaValidatorE
    */
   public getPartsAsString(): string {
     return this._parts.join(' ');
+  }
+
+  public static create(parts: string[]): SchemaLocationPartsNotEvenError {
+    return new SchemaLocationPartsNotEvenError(
+      'The schemaLocation attribute does not have even parts',
+      parts,
+    );
   }
 }

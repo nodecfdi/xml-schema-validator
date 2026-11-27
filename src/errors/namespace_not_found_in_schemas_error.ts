@@ -1,13 +1,6 @@
 import XmlSchemaValidatorError from './xml_schema_validator_error.js';
 
 export default class NamespaceNotFoundInSchemasError extends XmlSchemaValidatorError {
-  public static create(namespace: string): NamespaceNotFoundInSchemasError {
-    return new NamespaceNotFoundInSchemasError(
-      `Namespace ${namespace} does not exists in the schemas`,
-      namespace,
-    );
-  }
-
   private readonly _namespace: string;
 
   private constructor(message: string, namespace: string) {
@@ -17,5 +10,12 @@ export default class NamespaceNotFoundInSchemasError extends XmlSchemaValidatorE
 
   public getNamespace(): string {
     return this._namespace;
+  }
+
+  public static create(namespace: string): NamespaceNotFoundInSchemasError {
+    return new NamespaceNotFoundInSchemasError(
+      `Namespace ${namespace} does not exists in the schemas`,
+      namespace,
+    );
   }
 }
