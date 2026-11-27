@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import Schema from '../../src/schema.js';
 
 describe('schema', () => {

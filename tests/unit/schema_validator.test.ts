@@ -1,7 +1,8 @@
 import { getParser, MIME_TYPE } from '@nodecfdi/cfdi-core';
+import { describe, expect, test } from 'vitest';
 import SchemaValidator from '../../src/schema_validator.js';
 import Schemas from '../../src/schemas.js';
-import { fileContent, filePath } from '../tests_utils.js';
+import { fileContent, filePath } from '../../test_helpers/tests_utils.js';
 
 describe('schema validators', () => {
   const utilCreateValidator = (file: string): SchemaValidator => {

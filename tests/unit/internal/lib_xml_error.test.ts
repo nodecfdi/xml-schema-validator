@@ -1,4 +1,5 @@
 import { type ValidationError } from 'libxmljs2';
+import { describe, expect, test } from 'vitest';
 import LibXmlError from '../../../src/internal/lib_xml_error.js';
 
 describe('lib xml error', () => {
