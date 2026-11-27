@@ -1,4 +1,4 @@
-import SchemaLocationPartsNotEvenError from '#src/errors/schema_location_parts_not_even_error';
+import SchemaLocationPartsNotEvenError from '../../../src/errors/schema_location_parts_not_even_error.js';
 
 describe('schema location parts not even error', () => {
   test('create', () => {

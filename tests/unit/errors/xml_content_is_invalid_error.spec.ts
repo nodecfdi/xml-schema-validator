@@ -1,4 +1,4 @@
-import XmlContentIsInvalidError from '#src/errors/xml_content_is_invalid_error';
+import XmlContentIsInvalidError from '../../../src/errors/xml_content_is_invalid_error.js';
 
 describe('xml content is invalid error', () => {
   test('create', () => {

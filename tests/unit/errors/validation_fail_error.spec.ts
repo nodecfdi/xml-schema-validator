@@ -1,4 +1,4 @@
-import ValidationFailError from '#src/errors/validation_fail_error';
+import ValidationFailError from '../../../src/errors/validation_fail_error.js';
 
 describe('validation fail exception', () => {
   test('create', () => {

@@ -1,4 +1,4 @@
-import Schema from '#src/schema';
+import Schema from '../../src/schema.js';
 
 describe('schema', () => {
   test('create object and read properties', () => {

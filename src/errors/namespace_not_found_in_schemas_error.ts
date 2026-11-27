@@ -1,4 +1,4 @@
-import XmlSchemaValidatorError from '#src/errors/xml_schema_validator_error';
+import XmlSchemaValidatorError from './xml_schema_validator_error.js';
 
 export default class NamespaceNotFoundInSchemasError extends XmlSchemaValidatorError {
   public static create(namespace: string): NamespaceNotFoundInSchemasError {

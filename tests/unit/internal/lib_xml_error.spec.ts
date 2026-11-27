@@ -1,5 +1,5 @@
 import { type ValidationError } from 'libxmljs2';
-import LibXmlError from '#src/internal/lib_xml_error';
+import LibXmlError from '../../../src/internal/lib_xml_error.js';
 
 describe('lib xml error', () => {
   test('constructor with empty errors', () => {

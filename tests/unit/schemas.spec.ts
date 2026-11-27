@@ -1,6 +1,6 @@
 import 'jest-xml-matcher';
-import Schema from '#src/schema';
-import Schemas from '#src/schemas';
+import Schema from '../../src/schema.js';
+import Schemas from '../../src/schemas.js';
 import { fileContent, filePath } from '../tests_utils.js';
 
 describe('schemas', () => {

@@ -24,9 +24,6 @@
     "nodejs",
     "node"
   ],
-  "imports": {
-    "#src/*": "./src/*.js"
-  },
   "exports": {
     ".": {
       "import": {

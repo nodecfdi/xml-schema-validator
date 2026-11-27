@@ -1,4 +1,4 @@
-import XmlContentIsEmptyError from '#src/errors/xml_content_is_empty_error';
+import XmlContentIsEmptyError from '../../../src/errors/xml_content_is_empty_error.js';
 
 describe('xml content is empty error', () => {
   test('create', () => {

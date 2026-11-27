@@ -1,6 +1,6 @@
 import { getParser, getSerializer, MIME_TYPE } from '@nodecfdi/cfdi-core';
-import { NamespaceNotFoundInSchemasError } from '#src/errors';
-import Schema from '#src/schema';
+import { NamespaceNotFoundInSchemasError } from './errors.js';
+import Schema from './schema.js';
 
 export default class Schemas {
   /** Internal collection of schemas */

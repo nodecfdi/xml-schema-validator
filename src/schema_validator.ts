@@ -7,9 +7,9 @@ import {
   XmlContentIsEmptyError,
   XmlContentIsInvalidError,
   type XmlSchemaValidatorError,
-} from '#src/errors';
-import LibXmlError from '#src/internal/lib_xml_error';
-import Schemas from '#src/schemas';
+} from './errors.js';
+import LibXmlError from './internal/lib_xml_error.js';
+import Schemas from './schemas.js';
 
 export default class SchemaValidator {
   public static createFromString(contents: string): SchemaValidator {
