@@ -71,11 +71,14 @@ export default class SchemaValidator {
     // Build the unique import schema
     const xsdXml = schemas.getImporterXsd();
     const xmlTarget = getSerializer().serializeToString(this._document);
-    const parsedXML = XmlDocument.fromString(xmlTarget);
-    const parsedSchema = XmlDocument.fromString(xsdXml);
+    let parsedXML: XmlDocument | undefined;
+    let parsedSchema: XmlDocument | undefined;
     let validator: XsdValidator | undefined;
 
     try {
+      // Parsed inside try so wasm memory is released if either parse throws
+      parsedXML = XmlDocument.fromString(xmlTarget);
+      parsedSchema = XmlDocument.fromString(xsdXml);
       try {
         validator = XsdValidator.fromDoc(parsedSchema);
       } catch (error) {
@@ -93,8 +96,8 @@ export default class SchemaValidator {
       }
     } finally {
       validator?.dispose();
-      parsedSchema.dispose();
-      parsedXML.dispose();
+      parsedSchema?.dispose();
+      parsedXML?.dispose();
     }
   }
 
