@@ -51,18 +51,14 @@
     "build": "tsdown",
     "release": "release-it"
   },
-  "peerDependencies": {
-    "@nodecfdi/cfdi-core": "^2.0.0"
-  },
   "dependencies": {
-    "libxml2-wasm": "^0.7.2",
-    "xpath": "^0.1.0"
+    "@nodecfdi/cfdi-core": "^2.0.0",
+    "libxml2-wasm": "^0.7.2"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@eienjs/eslint-config": "^2.3.2",
-    "@nodecfdi/cfdi-core": "^2.0.0",
     "@types/node": "^26.6.10",
     "@vitest/coverage-istanbul": "^5.1.2",
     "auto-changelog": "^2.7.0",

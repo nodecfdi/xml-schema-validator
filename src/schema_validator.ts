@@ -1,9 +1,8 @@
-import type { Document, Node } from '@nodecfdi/cfdi-core';
+import type { Document } from '@nodecfdi/cfdi-core';
 import type { XmlSchemaValidatorError } from './errors.js';
 import { getParser, getSerializer, MIME_TYPE } from '@nodecfdi/cfdi-core';
 import { XmlDocument, XmlValidateError, XsdValidator } from 'libxml2-wasm';
 import { xmlRegisterFsInputProviders } from 'libxml2-wasm/lib/nodejs.mjs';
-import { useNamespaces } from 'xpath';
 import {
   SchemaLocationPartsNotEvenError,
   ValidationFailError,
@@ -107,31 +106,14 @@ export default class SchemaValidator {
   public buildSchemas(): Schemas {
     const schemas = new Schemas();
 
-    // Get the http://www.w3.org/2001/XMLSchema-instance namespace (it could not be 'xsi')
-    const xsi = this._document.documentElement?.lookupPrefix(
-      'http://www.w3.org/2001/XMLSchema-instance',
-    );
-
-    if (!xsi) {
-      // The namespace is not registered, no need continue
-      return schemas;
-    }
-
     // Get all the xsi:schemaLocation attributes in the document
-    const namespaces = {
-      [xsi]: 'http://www.w3.org/2001/XMLSchema-instance',
-    };
-
-    const selectWithNS = useNamespaces(namespaces);
-    const schemasList = selectWithNS(
-      `//@${xsi}:schemaLocation`,
-      // @ts-expect-error misssing Node properties are not needed
-      this._document.documentElement,
-    ) as unknown as Node[];
-
-    for (const schema of schemasList) {
-      if (schema.nodeValue !== null) {
-        schemas.import(this.buildSchemasFromSchemaLocationValue(schema.nodeValue));
+    const elements = this._document.getElementsByTagName('*');
+    for (let i = 0; i < elements.length; i += 1) {
+      const schemaLocation = elements
+        .item(i)
+        ?.getAttributeNodeNS('http://www.w3.org/2001/XMLSchema-instance', 'schemaLocation');
+      if (schemaLocation && schemaLocation.nodeValue !== null) {
+        schemas.import(this.buildSchemasFromSchemaLocationValue(schemaLocation.nodeValue));
       }
     }
 

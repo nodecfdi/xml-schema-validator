@@ -185,12 +185,12 @@ importers:
 
   .:
     dependencies:
+      '@nodecfdi/cfdi-core':
+        specifier: ^2.0.0
+        version: 2.0.0
       libxml2-wasm:
         specifier: ^0.7.2
         version: 0.7.2
-      xpath:
-        specifier: ^0.1.0
-        version: 0.1.0
     devDependencies:
       '@commitlint/cli':
         specifier: ^21.2.4
@@ -201,9 +201,6 @@ importers:
       '@eienjs/eslint-config':
         specifier: ^2.3.2
         version: 2.3.2(@typescript-eslint/typescript-estree@8.74.0(typescript@6.0.3))(@typescript-eslint/utils@8.74.0(eslint@10.15.0(jiti@2.7.0))(typescript@6.0.3))(@vue/compiler-sfc@3.5.46)(eslint-plugin-erasable-syntax-only@0.7.3(@typescript-eslint/parser@8.74.0(eslint@10.15.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.15.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.15.0(jiti@2.7.0))(typescript@6.0.3)(vitest@5.1.2)
-      '@nodecfdi/cfdi-core':
-        specifier: ^2.0.0
-        version: 2.0.0
       '@types/node':
         specifier: ^26.6.10
         version: 26.6.10
@@ -3050,10 +3047,6 @@ packages:
   xml-name-validator@5.0.0:
     resolution: {integrity: sha512-EvGK8EJ3DhaHfbRlETOWAS5pO9MZITeauHKJyb8wyajUfQUenkIg2MvLDTZ4T/TgIcm3HU0TFBgWWboAZ30UHg==}
     engines: {node: '>=18'}
-
-  xpath@0.1.0:
-    resolution: {integrity: sha512-p2A4mxd3/chYyTKQGCVqnP3Vuud95BU/9iVgnWk30asx6PRoloCwIpdoh+jQpkkr//uQeDr2O9S2iK6/hNlzYA==}
-    engines: {node: '>=0.6.0'}
 
   y18n@5.0.8:
     resolution: {integrity: sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==}
@@ -6016,8 +6009,6 @@ snapshots:
       powershell-utils: 0.2.1
 
   xml-name-validator@5.0.0: {}
-
-  xpath@0.1.0: {}
 
   y18n@5.0.8: {}
 
