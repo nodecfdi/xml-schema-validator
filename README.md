@@ -12,8 +12,6 @@
 [![Violations][badge-violations]][violations]
 [![Total Downloads][badge-downloads]][downloads]
 
-> Library for XML Schema Validations
-
 :us: The documentation of this project is in spanish as this is the natural language for intended audience.
 
 :mexico: La documentación del proyecto está en español porque ese es el lenguaje principal de los usuarios.
@@ -53,13 +51,11 @@ validator.validateWithSchemas(schemas);
 
 ## Documentación
 
-La documentación está disponible en el sitio web [NodeCfdi](https://nodecfdi.com/librarys/xml-schema-validator/getting-started/)
+La documentación está disponible en el sitio web [NodeCfdi](https://nodecfdi.com/packages/xml-schema-validator/getting-started/)
 
 ## Soporte
 
 Puedes obtener soporte abriendo un ticket en Github.
-
-Adicionalmente, esta librería pertenece a la comunidad [OcelotlStudio](https://ocelotlstudio.com), así que puedes usar los mismos canales de comunicación para obtener ayuda de algún miembro de la comunidad.
 
 ## Compatibilidad
 
@@ -74,7 +70,7 @@ Las contribuciones con bienvenidas. Por favor lee [CONTRIBUTING][] para más det
 
 ## Copyright and License
 
-The `@nodecfdi/xml-schema-validator` library is copyright © [NodeCfdi](https://github.com/nodecfdi) - [OcelotlStudio](https://ocelotlstudio.com) and licensed for use under the MIT License (MIT). Please see [LICENSE][] for more information.
+The `@nodecfdi/xml-schema-validator` library is copyright © [NodeCfdi](https://github.com/nodecfdi) and licensed for use under the MIT License (MIT). Please see [LICENSE][] for more information.
 
 [contributing]: https://github.com/nodecfdi/.github/blob/main/docs/CONTRIBUTING.md
 [changelog]: https://github.com/nodecfdi/xml-schema-validator/blob/main/CHANGELOG.md
@@ -82,7 +78,7 @@ The `@nodecfdi/xml-schema-validator` library is copyright © [NodeCfdi](https://
 [node-version]: https://www.npmjs.com/package/@nodecfdi/xml-schema-validator
 [discord]: https://discord.gg/AsqX8fkW2k
 [release]: https://www.npmjs.com/package/@nodecfdi/xml-schema-validator
-[license]: https://github.com/nodecfdi/xml-schema-validator/blob/main/LICENSE.md
+[license]: https://github.com/nodecfdi/xml-schema-validator/blob/main/LICENSE
 [build]: https://github.com/nodecfdi/xml-schema-validator/actions/workflows/build.yml?query=branch:main
 [reliability]: https://sonarcloud.io/component_measures?id=nodecfdi_xml-schema-validator&metric=Reliability
 [maintainability]: https://sonarcloud.io/component_measures?id=nodecfdi_xml-schema-validator&metric=Maintainability
