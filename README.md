@@ -27,6 +27,41 @@ Esta es una librería para validar archivos XML a través de multiples Esquemas 
 
 Librería inspirada por la versión para php https://github.com/eclipxe13/XmlSchemaValidator
 
+## Inicio rápido
+
+Instala el paquete en tu proyecto:
+
+```bash
+# pnpm
+pnpm add @nodecfdi/xml-schema-validator
+
+# npm
+npm install @nodecfdi/xml-schema-validator
+
+# yarn
+yarn add @nodecfdi/xml-schema-validator
+
+# bun
+bun add @nodecfdi/xml-schema-validator
+```
+
+Valida un documento XML contra un esquema XSD local:
+
+```ts
+import { readFileSync } from 'node:fs';
+import { Schemas, SchemaValidator } from '@nodecfdi/xml-schema-validator';
+
+const xmlContent = readFileSync('./factura.xml', 'utf8');
+const validator = SchemaValidator.createFromString(xmlContent);
+
+const schemas = new Schemas();
+schemas.create('http://www.sat.gob.mx/cfd/4', './xsd/cfdv40.xsd');
+
+if (!validator.validate(schemas)) {
+  console.error(validator.getLastError());
+}
+```
+
 ## Esquemas locales y remotos
 
 Por diseño, rendimiento y seguridad (evitar peticiones de red implícitas/SSRF y no bloquear el *event loop* de Node.js), esta librería **solo carga esquemas XSD locales**.

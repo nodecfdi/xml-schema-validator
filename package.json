@@ -117,5 +117,10 @@
         "pnpm run changelog"
       ]
     }
+  },
+  "nodecfdi": {
+    "title": "XML Schema Validator",
+    "icon": "i-tabler-file-check",
+    "category": "utilities"
   }
 }
