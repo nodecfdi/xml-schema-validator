@@ -37,9 +37,11 @@ describe('schema validators', () => {
     ].join('\n');
     const t = (): SchemaValidator => SchemaValidator.createFromString(xmlString);
 
+    const expectedDetails = String.raw`{"message":"Opening and ending tag mismatch: \"tag\" != \"book\"","locator":{"lineNumber":3,"columnNumber":10}}`;
+
     expect(t).toThrow(Error);
     expect(t).toThrow(
-      String.raw`The xml contents cannot be loaded: Cannot create a Document from xml string, errors: {"message":"Opening and ending tag mismatch: \"tag\" != \"book\""}`,
+      `The xml contents cannot be loaded: Cannot create a Document from xml string, errors: ${expectedDetails}`,
     );
   });
 

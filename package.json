@@ -25,30 +25,11 @@
     "node"
   ],
   "exports": {
-    ".": {
-      "import": {
-        "types": "./dist/esm/index.d.ts",
-        "default": "./dist/esm/index.js"
-      },
-      "require": {
-        "types": "./dist/commonjs/index.d.ts",
-        "default": "./dist/commonjs/index.js"
-      }
-    },
-    "./errors": {
-      "import": {
-        "types": "./dist/esm/errors.d.ts",
-        "default": "./dist/esm/errors.js"
-      },
-      "require": {
-        "types": "./dist/commonjs/errors.d.ts",
-        "default": "./dist/commonjs/errors.js"
-      }
-    }
+    ".": "./dist/index.js",
+    "./errors": "./dist/errors.js",
+    "./package.json": "./package.json"
   },
-  "main": "./dist/commonjs/index.js",
-  "module": "./dist/esm/index.js",
-  "types": "./dist/commonjs/index.d.ts",
+  "types": "./dist/index.d.ts",
   "files": [
     "dist"
   ],
@@ -74,7 +55,7 @@
     "@nodecfdi/cfdi-core": "^2.0.0"
   },
   "dependencies": {
-    "libxmljs2": "^0.37.0",
+    "libxml2-wasm": "^0.7.2",
     "xpath": "^0.1.0"
   },
   "devDependencies": {

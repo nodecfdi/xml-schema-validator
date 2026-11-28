@@ -1,12 +1,12 @@
-import type { ValidationError } from 'libxmljs2';
+import type { ErrorDetail } from 'libxml2-wasm';
 
 export default class LibXmlError extends Error {
-  private readonly errors: ValidationError[];
+  private readonly errors: ErrorDetail[];
 
   /**
    * LibXmlException constructor
    */
-  private constructor(message: string, errors: ValidationError[]) {
+  private constructor(message: string, errors: ErrorDetail[]) {
     if (errors.length === 0) {
       throw new Error('Errors array of LibXmlError is empty');
     }
@@ -15,14 +15,14 @@ export default class LibXmlError extends Error {
     this.errors = errors;
   }
 
-  public getErrors(): ValidationError[] {
+  public getErrors(): ErrorDetail[] {
     return this.errors;
   }
 
   /**
    * Create an instance with the provided information
    */
-  public static create(message: string, errors: ValidationError[]): LibXmlError {
+  public static create(message: string, errors: ErrorDetail[]): LibXmlError {
     return new LibXmlError(message, errors);
   }
 
@@ -31,7 +31,7 @@ export default class LibXmlError extends Error {
    * If found, chain all the error messages
    */
   public static createFromLibXml(
-    errors?: ValidationError[],
+    errors?: ErrorDetail[],
     withThrown = false,
   ): LibXmlError | null {
     if (!errors || errors.length === 0) {
@@ -40,7 +40,7 @@ export default class LibXmlError extends Error {
 
     const lastError = errors.at(-1)!;
     const error = this.create(
-      `${lastError.message} Detail: { column: ${lastError.column}, line: ${lastError.line} }`,
+      `${lastError.message} Detail: { column: ${lastError.col}, line: ${lastError.line} }`,
       errors,
     );
 

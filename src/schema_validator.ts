@@ -1,17 +1,19 @@
 import type { Document, Node } from '@nodecfdi/cfdi-core';
 import type { XmlSchemaValidatorError } from './errors.js';
 import { getParser, getSerializer, MIME_TYPE } from '@nodecfdi/cfdi-core';
-import { parseXml } from 'libxmljs2';
+import { XmlDocument, XmlValidateError, XsdValidator } from 'libxml2-wasm';
+import { xmlRegisterFsInputProviders } from 'libxml2-wasm/lib/nodejs.mjs';
 import { useNamespaces } from 'xpath';
 import {
   SchemaLocationPartsNotEvenError,
   ValidationFailError,
   XmlContentIsEmptyError,
   XmlContentIsInvalidError,
-
 } from './errors.js';
 import LibXmlError from './internal/lib_xml_error.js';
 import Schemas from './schemas.js';
+
+xmlRegisterFsInputProviders();
 
 export default class SchemaValidator {
   private readonly _document: Document;
@@ -70,12 +72,30 @@ export default class SchemaValidator {
     // Build the unique import schema
     const xsdXml = schemas.getImporterXsd();
     const xmlTarget = getSerializer().serializeToString(this._document);
-    const parsedXML = parseXml(xmlTarget);
-    const parsedSchema = parseXml(xsdXml);
-    const validationErrors = parsedXML.validate(parsedSchema) || parsedXML.validationErrors;
+    const parsedXML = XmlDocument.fromString(xmlTarget);
+    const parsedSchema = XmlDocument.fromString(xsdXml);
+    let validator: XsdValidator | undefined;
 
-    if (validationErrors !== true) {
-      throw ValidationFailError.create(LibXmlError.createFromLibXml(validationErrors) as Error);
+    try {
+      try {
+        validator = XsdValidator.fromDoc(parsedSchema);
+      } catch (error) {
+        throw new Error('Invalid XSD schema', { cause: error });
+      }
+
+      try {
+        validator.validate(parsedXML);
+      } catch (error) {
+        if (error instanceof XmlValidateError) {
+          throw ValidationFailError.create(LibXmlError.createFromLibXml(error.details) as Error);
+        }
+
+        throw error;
+      }
+    } finally {
+      validator?.dispose();
+      parsedSchema.dispose();
+      parsedXML.dispose();
     }
   }
 

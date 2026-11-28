@@ -10,8 +10,6 @@ shamefullyHoist: true
 shellEmulator: true
 
 permissions:
-  libxmljs2:
-    build: true
   tsdown:
     skills: true
 
