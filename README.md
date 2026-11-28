@@ -29,10 +29,27 @@ Esta es una librería para validar archivos XML a través de multiples Esquemas 
 
 Librería inspirada por la versión para php https://github.com/eclipxe13/XmlSchemaValidator
 
-## Advertencia
+## Esquemas locales y remotos
 
-Actualmente solo está soportada la carga de esquema local, no funciona con esquemas remotos, debido a incompatibilidad
-con la lib actual.
+Por diseño, rendimiento y seguridad (evitar peticiones de red implícitas/SSRF y no bloquear el *event loop* de Node.js), esta librería **solo carga esquemas XSD locales**.
+
+Si necesitas validar documentos XML que referencian esquemas remotos (`http://` o `https://`), utiliza [`@nodecfdi/xml-resource-retriever`](https://github.com/nodecfdi/xml-resource-retriever) para descargar y almacenar localmente los esquemas junto con todas sus dependencias:
+
+```ts
+import { XsdRetriever } from '@nodecfdi/xml-resource-retriever';
+import { SchemaValidator } from '@nodecfdi/xml-schema-validator';
+
+const validator = SchemaValidator.createFromString(xmlContent);
+const retriever = new XsdRetriever('./storage');
+const schemas = validator.buildSchemas();
+
+for (const schema of schemas.values()) {
+  const localPath = await retriever.retrieve(schema.getLocation());
+  schemas.create(schema.getNamespace(), localPath);
+}
+
+validator.validateWithSchemas(schemas);
+```
 
 ## Documentación
 
