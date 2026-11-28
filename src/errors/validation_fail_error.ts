@@ -1,6 +1,6 @@
-import XmlSchemaValidatorError from './xml_schema_validator_error.js';
+import { XmlSchemaValidatorError } from './xml_schema_validator_error.js';
 
-export default class ValidationFailError extends XmlSchemaValidatorError {
+export class ValidationFailError extends XmlSchemaValidatorError {
   private readonly _previous: Error;
 
   private constructor(message: string, previous: Error) {

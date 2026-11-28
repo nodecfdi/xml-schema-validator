@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import XmlContentIsInvalidError from '../../../src/errors/xml_content_is_invalid_error.js';
+import { XmlContentIsInvalidError } from '../../../src/errors/xml_content_is_invalid_error.js';
 
 describe('xml content is invalid error', () => {
   test('create', () => {

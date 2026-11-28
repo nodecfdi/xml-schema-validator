@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import NamespaceNotFoundInSchemasError from '../../../src/errors/namespace_not_found_in_schemas_error.js';
+import { NamespaceNotFoundInSchemasError } from '../../../src/errors/namespace_not_found_in_schemas_error.js';
 
 describe('namespace not found in schemas error', () => {
   test('create', () => {

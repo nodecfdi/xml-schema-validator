@@ -1,7 +1,7 @@
 /**
  * Schema inmutable object, used by SchemaValidator and Schemas
  */
-export default class Schema {
+export class Schema {
   private readonly _namespace: string;
 
   private readonly _location: string;

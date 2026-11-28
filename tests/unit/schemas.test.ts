@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
-import Schema from '../../src/schema.js';
-import Schemas from '../../src/schemas.js';
+import { Schema } from '../../src/schema.js';
+import { Schemas } from '../../src/schemas.js';
 import { fileContent, filePath } from '../../test_helpers/tests_utils.js';
 
 describe('schemas', () => {

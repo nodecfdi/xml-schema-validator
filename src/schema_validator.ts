@@ -9,12 +9,12 @@ import {
   XmlContentIsEmptyError,
   XmlContentIsInvalidError,
 } from './errors.js';
-import LibXmlError from './internal/lib_xml_error.js';
-import Schemas from './schemas.js';
+import { LibXmlError } from './internal/lib_xml_error.js';
+import { Schemas } from './schemas.js';
 
 xmlRegisterFsInputProviders();
 
-export default class SchemaValidator {
+export class SchemaValidator {
   private readonly _document: Document;
 
   private _lastError = '';

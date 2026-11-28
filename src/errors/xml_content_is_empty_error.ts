@@ -1,6 +1,6 @@
-import XmlSchemaValidatorError from './xml_schema_validator_error.js';
+import { XmlSchemaValidatorError } from './xml_schema_validator_error.js';
 
-export default class XmlContentIsEmptyError extends XmlSchemaValidatorError {
+export class XmlContentIsEmptyError extends XmlSchemaValidatorError {
   private constructor(message: string) {
     super(message);
   }

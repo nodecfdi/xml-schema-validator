@@ -1,6 +1,6 @@
 import type { ErrorDetail } from 'libxml2-wasm';
 
-export default class LibXmlError extends Error {
+export class LibXmlError extends Error {
   private readonly errors: ErrorDetail[];
 
   /**

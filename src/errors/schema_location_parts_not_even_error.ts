@@ -1,6 +1,6 @@
-import XmlSchemaValidatorError from './xml_schema_validator_error.js';
+import { XmlSchemaValidatorError } from './xml_schema_validator_error.js';
 
-export default class SchemaLocationPartsNotEvenError extends XmlSchemaValidatorError {
+export class SchemaLocationPartsNotEvenError extends XmlSchemaValidatorError {
   private readonly _parts: string[];
 
   /**

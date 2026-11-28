@@ -1,6 +1,6 @@
 import type { ErrorDetail } from 'libxml2-wasm';
 import { describe, expect, test } from 'vitest';
-import LibXmlError from '../../../src/internal/lib_xml_error.js';
+import { LibXmlError } from '../../../src/internal/lib_xml_error.js';
 
 describe('lib xml error', () => {
   test('constructor with empty errors', () => {

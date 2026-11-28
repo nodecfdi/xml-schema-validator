@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import Schema from '../../src/schema.js';
+import { Schema } from '../../src/schema.js';
 
 describe('schema', () => {
   test('create object and read properties', () => {

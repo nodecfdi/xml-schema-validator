@@ -1,1 +1,1 @@
-export default class XmlSchemaValidatorError extends Error {}
+export class XmlSchemaValidatorError extends Error {}

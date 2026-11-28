@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import ValidationFailError from '../../../src/errors/validation_fail_error.js';
+import { ValidationFailError } from '../../../src/errors/validation_fail_error.js';
 
 describe('validation fail exception', () => {
   test('create', () => {
