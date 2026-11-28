@@ -193,4 +193,26 @@ describe('schema validators', () => {
 
     expect(retrievedParts).toStrictEqual(expectedParts);
   });
+
+  test('build schemas without xml schema definition', () => {
+    const validator = SchemaValidator.createFromString(
+      '<?xml version="1.0" encoding="UTF-8"?>\n<root />',
+    );
+    const schemas = validator.buildSchemas();
+
+    expect(schemas).toHaveLength(0);
+  });
+
+  // see https://github.com/eclipxe13/XmlSchemaValidator/issues/14
+  test('build schemas from schema location value with leading and trailing white space', () => {
+    const schemaLocationValue = '\n\n    uri:foo\n    foo.xsd\n    uri:bar\n    bar.xsd\n\n';
+    const validator = SchemaValidator.createFromString('<x/>');
+    const schemas = validator.buildSchemasFromSchemaLocationValue(schemaLocationValue);
+    const retrieved = Array.from(
+      schemas.values(),
+      (schema) => `${schema.getNamespace()} ${schema.getLocation()}`,
+    ).join(' ');
+
+    expect(retrieved).toBe('uri:foo foo.xsd uri:bar bar.xsd');
+  });
 });
