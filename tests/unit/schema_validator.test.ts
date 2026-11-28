@@ -1,5 +1,6 @@
 import { getParser, MIME_TYPE } from '@nodecfdi/cfdi-core';
-import { describe, expect, test } from 'vitest';
+import { XsdValidator } from 'libxml2-wasm';
+import { describe, expect, test, vi } from 'vitest';
 import { SchemaValidator } from '../../src/schema_validator.js';
 import { Schemas } from '../../src/schemas.js';
 import { fileContent, filePath } from '../../test_helpers/tests_utils.js';
@@ -144,6 +145,23 @@ describe('schema validators', () => {
     validator.validateWithSchemas(schemas);
 
     expect(true).toBeTruthy();
+  });
+
+  test('validate rethrows unexpected errors', () => {
+    const validator = utilCreateValidator('books-valid.xml');
+    const schemas = new Schemas();
+    schemas.create('http://test.org/schemas/books', filePath('xsd/books.xsd', true));
+    // non XmlValidateError cannot be produced with real xml, only by mocking libxml2-wasm
+    const spy = vi.spyOn(XsdValidator.prototype, 'validate').mockImplementation(() => {
+      throw new Error('boom');
+    });
+    try {
+      expect(() => {
+        validator.validateWithSchemas(schemas);
+      }).toThrow('boom');
+    } finally {
+      spy.mockRestore();
+    }
   });
 
   test('validate with empty schema', () => {
